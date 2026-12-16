@@ -1,0 +1,9 @@
+# Cloudflare Workers 靜態網站設定
+# name 會變成網址的一部分：https://{name}.{你的子網域}.workers.dev
+# 只能用小寫英文、數字、連字號
+name = "vivian-portfolio"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

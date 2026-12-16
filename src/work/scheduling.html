@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排班長｜林宸羽 Vivian</title>
+<meta name="description" content="用 AI 從零做出排班長，把排班、打卡、算薪合在同一個網站，讓打工小店不再漏記上班、算錯薪水。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/SweiSpringCJKtc-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="nav__name" href="/">林宸羽 Vivian</a>
+    <nav class="nav__links t-label" aria-label="主要導覽">
+      <a href="/#work">作品</a>
+      <a href="/#journey">經歷</a>
+      <a href="/#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="t-label card__name">排班長</p>
+      <h1 class="t-h1">用 AI 從零做出「排班長」，把排班、打卡、算薪合在同一個網站，讓打工小店不再漏記上班、算錯薪水</h1>
+      <p class="t-lead">以前打工常是口頭排班，有上班卻可能被漏記，薪水也容易算錯。我用 Claude 從零做出排班長，讓店長和員工看到同一份紀錄。</p>
+      <dl class="meta">
+        <div><dt class="t-label">角色</dt><dd>一個人做，搭配 Claude</dd></div>
+        <div><dt class="t-label">工具</dt><dd>Claude</dd></div>
+        <div><dt class="t-label">狀態</dt><dd>網站已上線，目前自己測試中</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn btn--primary" href="https://my-site.vvnmade.workers.dev/" target="_blank" rel="noopener">打開網站
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <figure class="case-shot">
+        <img class="shot" src="/assets/img/scheduling-home.webp" width="1691" height="852" alt="排班長網站首頁截圖：左邊是標語，右邊是員工打卡的手機畫面">
+        <figcaption class="t-small figcap">排班長網站首頁</figcaption>
+      </figure>
+      <figure data-ui-mock data-reveal>
+        <ol class="flow" aria-label="排班長的三個步驟">
+          <li class="flow__step">
+            <span class="flow__no">1</span>
+            <span class="flow__head">排班</span>
+            <span class="flow__txt">店長在電腦上排一週的班，員工立刻看到班表。</span>
+          </li>
+          <li class="flow__step">
+            <span class="flow__no">2</span>
+            <span class="flow__head">打卡</span>
+            <span class="flow__txt">員工用手機掃店內的 QR Code 打卡；忘記打下班卡，可以事後補上，由店長確認。</span>
+          </li>
+          <li class="flow__step">
+            <span class="flow__no">3</span>
+            <span class="flow__head">算薪</span>
+            <span class="flow__txt">店長設定時薪後，系統自動算出每位員工的薪水；首頁顯示當月上班天數與薪水。</span>
+          </li>
+        </ol>
+        <figcaption class="t-small figcap">示意圖：排班 → 打卡 → 算薪</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--read article">
+      <div class="block" data-reveal>
+        <h2 class="t-h2">問題</h2>
+        <p class="t-body">很多中小企業、餐飲店是口頭排班，老闆說哪天上就哪天上。員工自己沒有上班紀錄，明明有上班，卻可能被老闆漏記。</p>
+      </div>
+      <div class="block" data-reveal>
+        <h2 class="t-h2">我發現的事</h2>
+        <p class="t-body">問題不只在排班。很多店人到就上班、整點下班，沒有正式打卡，管理上就有漏洞，薪資算法也會有出入。</p>
+      </div>
+      <div class="block" data-reveal>
+        <h2 class="t-h2">我的做法</h2>
+        <p class="t-body">把「排班、打卡、算薪」三件事合在同一個系統裡。員工能清楚知道自己哪一天有上班、該領多少錢，不會漏算；店長和員工看到的是同一份紀錄。</p>
+      </div>
+      <div class="block" data-reveal>
+        <h2 class="t-h2">刻意先不做的</h2>
+        <ul class="t-body">
+          <li>先不做手機 App，只做網站。做 App 需要花錢，先用網站把功能做出來。</li>
+          <li>薪資計算留給店家微調。每家算法不一樣，不假裝一套公式適用所有店。</li>
+        </ul>
+      </div>
+      <div class="block" data-reveal>
+        <h2 class="t-h2">現在進度</h2>
+        <p class="t-body">網站已經上線，還沒給別人試用，目前我自己先測試。</p>
+      </div>
+      <div class="block" data-reveal>
+        <h2 class="t-h2">AI 幫了哪裡、我自己決定了什麼</h2>
+        <p class="t-body">排班長是我用 Claude 從零做出來的。一開始我不知道要做什麼，Claude 給了一些點子，建議我先從簡單的排班系統做起，當作練習；從架設網站到驗證，基本上都是 AI 一步一步引導。</p>
+        <p class="t-body">我自己決定的是方向：</p>
+        <ul class="t-body">
+          <li>參考我自己真的用過、覺得不錯的排班 App（Homebase）。</li>
+          <li>不要「一定要開電腦才能用」：員工用手機掃 QR Code 就能打卡。</li>
+          <li>把排班、打卡、算薪三件事合在一起。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <a class="link" href="/">回首頁
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap t-label muted">© 2026 林宸羽 Vivian</div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

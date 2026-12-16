@@ -1,0 +1,12 @@
+# 不要存進 Git 的東西
+node_modules/
+dist/
+screenshots/
+.wrangler/
+.env
+.env.*
+.DS_Store
+
+# 私人筆記：含不公開的經歷細節，只留在自己電腦
+content.md
+驗收報告.md
