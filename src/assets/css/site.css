@@ -272,7 +272,7 @@ img, svg { display: block; max-width: 100%; }
 @media (min-width: 900px) { .hero__title span { white-space: nowrap; } }
 .trip__media figcaption { text-align: right; }
 /* 經歷：手繪格線紙＋霧藍色塊（參考學生給的圖，自己重畫） */
-.section--paper { position: relative; overflow: hidden; background: var(--paper) url("/assets/img/grid-paper.svg") center top / 1440px auto repeat-y; border-top: 0; }
+.section--paper { position: relative; overflow: hidden; background: var(--paper) url("/assets/img/grid-paper.svg") left top / 480px 480px repeat; border-top: 0; }
 .section--paper .wrap { position: relative; }
 .section--paper .trip__dot { background: var(--paper); }
 .blob { position: absolute; fill: var(--mist); pointer-events: none; }
@@ -291,3 +291,8 @@ img, svg { display: block; max-width: 100%; }
 @media (max-width: 899px) {
   .card picture .shot { width: 70%; max-width: 280px; margin-inline: auto; }
 }
+
+/* 首屏波浪邊下面不要再有分隔線；格線紙區塊底部也用波浪邊收 */
+.hero + .section { border-top: 0; }
+.section--paper + .section { border-top: 0; }
+.edge--bottom { bottom: -1px; }
