@@ -284,3 +284,10 @@ img, svg { display: block; max-width: 100%; }
 }
 .edge--top { top: -1px; bottom: auto; }
 @media (max-width: 899px) { .t-display { letter-spacing: 0; } }
+
+/* 作品截圖（不可變形：寬度跟著容器、高度自動） */
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.case-shot { margin-bottom: var(--gap-module); }
+@media (max-width: 899px) {
+  .card picture .shot { width: 70%; max-width: 280px; margin-inline: auto; }
+}
