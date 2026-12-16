@@ -296,3 +296,14 @@ img, svg { display: block; max-width: 100%; }
 .hero + .section { border-top: 0; }
 .section--paper + .section { border-top: 0; }
 .edge--bottom { bottom: -1px; }
+
+/* 記帳表格功能清單 */
+.feat { display: flex; flex-direction: column; gap: var(--s1); padding-top: var(--s2); border-top: 1px solid var(--line); }
+.feat li { position: relative; padding-left: var(--s3); }
+.feat li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+
+/* 證照：四張卡片 */
+.certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-module); }
+.cert { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: var(--card-pad); display: flex; flex-direction: column; gap: var(--s1); }
+.cert svg { width: 32px; height: 32px; color: var(--accent); margin-bottom: var(--s1); }
+@media (max-width: 899px) { .certs { grid-template-columns: 1fr 1fr; } }
