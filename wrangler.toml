@@ -1,8 +1,12 @@
 # Cloudflare Workers 靜態網站設定
 # name 會變成網址的一部分：https://{name}.{你的子網域}.workers.dev
 # 只能用小寫英文、數字、連字號
-name = "vivian-portfolio"
+name = "my-portfolio"
 compatibility_date = "2026-12-01"
+
+# 部署前先把 src/ 整理成 dist/（Cloudflare 自動部署時也會跑這一步）
+[build]
+command = "node scripts/build.mjs"
 
 [assets]
 directory = "./dist"

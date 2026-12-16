@@ -21,7 +21,7 @@ node scripts/build.mjs
 npx wrangler deploy
 ```
 
-網址名稱在 `wrangler.toml` 的 `name`（目前是 vivian-portfolio）。
+網址名稱在 `wrangler.toml` 的 `name`（目前是 my-portfolio，要跟 Cloudflare 上的 Worker 名稱一樣）。
 
 ## 改了網站文字之後
 
