@@ -307,3 +307,19 @@ img, svg { display: block; max-width: 100%; }
 .cert { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: var(--card-pad); display: flex; flex-direction: column; gap: var(--s1); }
 .cert svg { width: 32px; height: 32px; color: var(--accent); margin-bottom: var(--s1); }
 @media (max-width: 899px) { .certs { grid-template-columns: 1fr 1fr; } }
+
+/* 經歷：路上的風景（拍立得照片牆） */
+.snaps { margin-top: var(--s6); }
+.snaps .t-h3 { margin-bottom: var(--gap-title); }
+.snaps__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
+.snap { background: var(--surface); padding: 12px 12px var(--s2); border-radius: 4px; box-shadow: 0 6px 18px rgba(20,35,46,.12); transform: rotate(-2deg); transition: transform .3s; }
+.snap:nth-child(even) { transform: rotate(2deg); margin-top: var(--s3); }
+.snap:hover { transform: rotate(0) translateY(-4px); }
+.snap img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
+.snap p { margin-top: var(--s1); color: var(--ink-2); text-align: center; }
+@media (max-width: 899px) {
+  .snaps { margin-top: var(--s5); }
+  .snaps__row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--s3); padding: var(--s2) var(--s1) var(--s3); margin-inline: calc(var(--pad-x) * -1); padding-inline: var(--pad-x); }
+  .snap { flex: 0 0 62%; scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .snap, .snap:nth-child(even) { transition: none; } }
