@@ -73,3 +73,42 @@ document.querySelectorAll(".reel__player").forEach((box) => {
     v.play().catch(() => {});
   });
 });
+
+// 作品輪播：按鈕左右切換、底下圓點顯示第幾個；手機直接用手指滑
+document.querySelectorAll(".carousel").forEach((car) => {
+  const track = car.querySelector(".carousel__track");
+  const slides = [...track.children];
+  const dotsBox = car.querySelector(".carousel__dots");
+  const btns = car.closest("section").querySelectorAll(".carousel__btn");
+  const dots = slides.map((_, i) => {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", `看第 ${i + 1} 個作品`);
+    d.addEventListener("click", () => go(i));
+    dotsBox.appendChild(d);
+    return d;
+  });
+  dotsBox.removeAttribute("aria-hidden");
+  const current = () => {
+    const x = track.scrollLeft, max = track.scrollWidth - track.clientWidth;
+    if (x >= max - 4) return slides.length - 1;
+    let best = 0, dist = Infinity;
+    slides.forEach((sl, i) => { const d = Math.abs(Math.min(sl.offsetLeft - track.offsetLeft, max) - x); if (d < dist) { dist = d; best = i; } });
+    return best;
+  };
+  const go = (i) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    const max = track.scrollWidth - track.clientWidth;
+    track.scrollTo({ left: Math.min(slides[i].offsetLeft - track.offsetLeft, max) });
+  };
+  const sync = () => {
+    const i = current();
+    dots.forEach((d, j) => d.setAttribute("aria-current", j === i ? "true" : "false"));
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    btns.forEach((b) => { b.disabled = b.dataset.dir === "-1" ? track.scrollLeft <= 4 : atEnd; });
+  };
+  btns.forEach((b) => b.addEventListener("click", () => go(current() + Number(b.dataset.dir))));
+  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+  addEventListener("resize", sync);
+  sync();
+});

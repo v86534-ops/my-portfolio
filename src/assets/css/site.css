@@ -137,7 +137,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* 作品：一大一小 */
-.works { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap-module); }
+
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: var(--card-pad); transition: border-color .2s; display: flex; flex-direction: column; gap: var(--s2); }
 .card:hover { border-color: var(--ink); }
 .card__name { color: var(--accent-ink); }
@@ -347,3 +347,28 @@ img, svg { display: block; max-width: 100%; }
 .offer li:last-child { border-bottom: 1px solid rgba(255,255,255,.28); }
 .section--sea .offer .t-small { color: var(--accent-tint); margin-top: 4px; }
 @media (max-width: 899px) { .contact { grid-template-columns: 1fr; gap: var(--s4); } }
+
+/* 作品：左右滑動 */
+.work__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s3); }
+.carousel__nav { display: flex; gap: var(--s1); }
+.carousel__btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color .2s, color .2s, opacity .2s; }
+.carousel__btn:hover { background: var(--ink); color: var(--bg); }
+.carousel__btn:disabled { opacity: .3; cursor: default; background: transparent; color: var(--ink); }
+.carousel__btn svg { width: 20px; height: 20px; }
+.carousel__track { display: flex; gap: var(--gap-module); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: var(--s2); }
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__slide { flex: 0 0 72%; scroll-snap-align: start; display: flex; }
+.carousel__slide > .card { width: 100%; }
+.carousel__slide:last-child { scroll-snap-align: end; }
+.carousel__dots { display: flex; justify-content: center; margin-top: var(--s2); }
+.carousel__dots button { min-width: 44px; height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.carousel__dots button::before { content: ""; display: block; width: 10px; height: 10px; border-radius: 999px; background: var(--line); transition: width .3s, background-color .3s; }
+.carousel__dots button[aria-current="true"]::before { width: 28px; background: var(--accent); }
+.card--reel .reel { grid-template-columns: 300px 1fr; gap: var(--s4); }
+@media (max-width: 899px) {
+  .carousel__slide { flex-basis: 88%; }
+  .carousel__btn { width: 44px; height: 44px; }
+  .card--reel .reel { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .carousel__track { scroll-behavior: auto; } }
+.card--reel { justify-content: center; }
