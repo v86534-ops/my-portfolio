@@ -59,3 +59,17 @@ if (trip) {
   else { addEventListener("resize", draw); addEventListener("load", draw); }
   draw();
 }
+
+// 短影音：先顯示封面，按下去才載入影片並播放（不拖慢首頁）
+document.querySelectorAll(".reel__player").forEach((box) => {
+  const btn = box.querySelector(".reel__cover");
+  btn.addEventListener("click", () => {
+    const v = document.createElement("video");
+    v.src = box.dataset.video;
+    v.controls = true; v.playsInline = true; v.autoplay = true;
+    v.setAttribute("playsinline", "");
+    v.poster = btn.querySelector("img").src;
+    btn.replaceWith(v);
+    v.play().catch(() => {});
+  });
+});
