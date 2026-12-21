@@ -303,7 +303,8 @@ img, svg { display: block; max-width: 100%; }
 .feat li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
 
 /* 證照：四張卡片 */
-.certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-module); }
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-module); }
+.cert .link { margin-top: auto; }
 .cert { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: var(--card-pad); display: flex; flex-direction: column; gap: var(--s1); }
 .cert svg { width: 32px; height: 32px; color: var(--accent); margin-bottom: var(--s1); }
 @media (max-width: 899px) { .certs { grid-template-columns: 1fr 1fr; } }
@@ -373,3 +374,5 @@ img, svg { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .carousel__track { scroll-behavior: auto; } }
 .card--reel { justify-content: center; }
 .hero__lead span { display: block; }
+.cert--ai { grid-row: span 2; background: var(--accent-tint); border-color: var(--accent-tint); }
+@media (max-width: 899px) { .cert--ai { grid-row: auto; grid-column: 1 / -1; } .cert--ai .link { margin-top: var(--s1); } }
