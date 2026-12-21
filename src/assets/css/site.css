@@ -372,3 +372,4 @@ img, svg { display: block; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .carousel__track { scroll-behavior: auto; } }
 .card--reel { justify-content: center; }
+.hero__lead span { display: block; }
